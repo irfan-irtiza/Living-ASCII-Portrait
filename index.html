@@ -1,0 +1,58 @@
+﻿<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta property="og:image" content="/og-image.png" />
+    <title>Living ASCII Portrait</title>
+    <meta
+      name="description"
+      content="An interactive living monochrome ASCII portrait studio with organic cascading reveals, floating hair motion, dark and light gallery modes, and offline local storage persistence."
+    />
+    <meta property="og:title" content="Living ASCII Portrait" />
+    <meta
+      property="og:description"
+      content="An interactive living monochrome ASCII portrait studio with organic cascading reveals, floating hair motion, dark and light gallery modes, and offline local storage persistence."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Zero-FOUC theme initialization from URL params or offline localStorage -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlTheme = params.get('theme');
+          var theme = urlTheme === 'light' || urlTheme === 'dark' ? urlTheme : null;
+          if (!theme) {
+            var raw = window.localStorage.getItem('living_ascii_portrait_state_v1');
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+                theme = parsed.theme;
+              }
+            }
+          }
+          if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F7F7F5] text-[#0A0A0C] dark:bg-[#050505] dark:text-[#F5F5F7] antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-black">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
